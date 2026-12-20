@@ -7,13 +7,16 @@
     "homey-cli": "./src/cli.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "Felix Krause",
   "license": "ISC",
   "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
   "dependencies": {
-    "homey-api": "^3.14.23"
+    "homey-api": "^3.21.0"
   }
 }

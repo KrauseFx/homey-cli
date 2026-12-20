@@ -334,6 +334,31 @@ async function color(ctx, args) {
   });
 }
 
+async function search(ctx, args) {
+  const query = args.join(' ').trim().toLowerCase();
+  if (!query) throw new Error('Usage: homey-cli devices search <name>');
+
+  const { homeyApi } = await getHomeyContext({ homeyId: ctx.options.homeyId });
+  const devicesMap = await homeyApi.devices.getDevices();
+  const zonesMap = await homeyApi.zones.getZones();
+  const zoneLookup = buildZoneLookup(zonesMap);
+
+  const matches = Object.values(devicesMap)
+    .filter(d => d.name.toLowerCase().includes(query) || (zoneLookup[d.zone] || '').toLowerCase().includes(query))
+    .map(d => ({
+      id: d.id,
+      name: d.name,
+      zone: zoneLookup[d.zone] || d.zone,
+      class: d.class,
+      available: d.available,
+    }));
+
+  ctx.print({ query, matches }, payload => {
+    if (!payload.matches.length) return `No devices matching "${payload.query}".`;
+    return formatTable(payload.matches, ['id', 'name', 'zone', 'class', 'available']);
+  });
+}
+
 module.exports = {
   list,
   get,
@@ -344,4 +369,5 @@ module.exports = {
   off,
   dim,
   color,
+  search,
 };

@@ -95,6 +95,7 @@ function printHelp() {
     '  homey-cli devices off <deviceId>',
     '  homey-cli devices dim <deviceId> <0..1>',
     '  homey-cli devices color <deviceId> <#RRGGBB|hsv:h,s,v|temp:value>',
+    '  homey-cli devices search <name>',
     '',
     'Flows',
     '  homey-cli flows list',
@@ -164,6 +165,7 @@ async function runCommand(ctx, positionals) {
     if (action === 'off') return devices.off(ctx, args);
     if (action === 'dim') return devices.dim(ctx, args);
     if (action === 'color') return devices.color(ctx, args);
+    if (action === 'search') return devices.search(ctx, args);
   }
 
   if (group === 'flows') {
