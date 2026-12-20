@@ -12,6 +12,8 @@ A safe, agent-friendly CLI for Homey. It focuses on day-to-day control and inspe
 
 ## Install
 
+Requires Node.js 22 or later. The SDK minimum is `homey-api` 3.21.0, which binds Homey sign-in delegation tokens to the selected Homey. Existing OAuth credentials do not need to be re-linked for this update.
+
 ```bash
 npm install
 ```
@@ -84,4 +86,7 @@ Use at your own risk. The authors are not responsible for any damages or losses 
 
 ```bash
 node src/cli.js --help
+npm test
 ```
+
+The regression tests use fake credentials and mocked transports only. They verify Homey-bound delegation requests, rejection of missing Homey IDs, cached-session reuse, and the file storage adapter contract. They do not sign in, control devices, or trigger flows. A cached-session read alone does not verify a fresh bound-token exchange.
